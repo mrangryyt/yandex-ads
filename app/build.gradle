@@ -1,0 +1,19 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.donor.ads'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.donor.ads"
+        minSdk 21
+        targetSdk 34
+    }
+}
+repositories {
+    google()
+    mavenCentral()
+}
+dependencies {
+    implementation 'com.yandex.android:mobileads:7.10.2'
+}
