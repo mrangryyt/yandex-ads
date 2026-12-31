@@ -1,0 +1,30 @@
+package com.donor.ads;
+
+import android.app.Activity;
+import com.yandex.mobile.ads.common.AdRequestConfiguration;
+import com.yandex.mobile.ads.common.AdRequestError;
+import com.yandex.mobile.ads.common.InitializationListener;
+import com.yandex.mobile.ads.common.MobileAds;
+import com.yandex.mobile.ads.interstitial.InterstitialAd;
+import com.yandex.mobile.ads.interstitial.InterstitialAdLoadListener;
+import com.yandex.mobile.ads.interstitial.InterstitialAdLoader;
+
+public class AdsBridge {
+    public static void showTestAd(final Activity activity) {
+        MobileAds.initialize(activity, new InitializationListener() {
+            @Override
+            public void onInitializationCompleted() {
+                InterstitialAdLoader loader = new InterstitialAdLoader(activity);
+                loader.setAdLoadListener(new InterstitialAdLoadListener() {
+                    @Override
+                    public void onAdLoaded(InterstitialAd ad) {
+                        ad.show(activity);
+                    }
+                    @Override
+                    public void onAdFailedToLoad(AdRequestError error) {}
+                });
+                loader.loadAd(new AdRequestConfiguration.Builder("demo-interstitial-yandex").build());
+            }
+        });
+    }
+}
